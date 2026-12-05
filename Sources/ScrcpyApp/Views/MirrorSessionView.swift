@@ -202,7 +202,7 @@ public struct MirrorSessionView: View {
                     }
                 }
             }
-            .compatDetents()
+            .compatTextInputSheetDetents()
         }
         #if canImport(UIKit)
         .sheet(isPresented: $showShareSheet) {
