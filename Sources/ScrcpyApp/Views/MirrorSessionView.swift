@@ -45,6 +45,30 @@ public struct MirrorSessionView: View {
                 }
                 #endif
 
+                // A dedicated, always-visible control toggle. Never attach a tap
+                // gesture to the full-screen ZStack: that steals Android taps.
+                VStack {
+                    HStack {
+                        Spacer()
+                        Button(action: {
+                            withAnimation(.easeInOut(duration: 0.2)) {
+                                showControls.toggle()
+                            }
+                        }) {
+                            Image(systemName: showControls ? "eye.slash.fill" : "slider.horizontal.3")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundColor(.white)
+                                .padding(12)
+                                .background(Color.black.opacity(0.75))
+                                .clipShape(Circle())
+                        }
+                        .accessibilityLabel(showControls ? "Hide app controls" : "Show app controls")
+                        .padding(.trailing, 12)
+                        .padding(.top, 8)
+                    }
+                    Spacer()
+                }
+                .zIndex(100)
                 // Top HUD Bar
                 VStack {
                     if showControls {
@@ -178,7 +202,7 @@ public struct MirrorSessionView: View {
                     }
                 }
             }
-            .compatTextInputSheetDetents()
+            .compatDetents()
         }
         #if canImport(UIKit)
         .sheet(isPresented: $showShareSheet) {
@@ -198,11 +222,7 @@ public struct MirrorSessionView: View {
         #if os(iOS)
         .statusBarHidden(!showControls)
         #endif
-        .onTapGesture {
-            withAnimation(.easeInOut(duration: 0.2)) {
-                showControls.toggle()
-            }
-        }
+
     }
 
     // MARK: - Top HUD Bar
@@ -272,7 +292,7 @@ public struct MirrorSessionView: View {
 
             // Recordings Gallery Button
             Button(action: { showRecordingsGallery = true }) {
-                Image(compatSystemName: "film.stack", fallback: "film")
+                Image(systemName: "film.stack")
                     .font(.caption.bold())
                     .foregroundColor(.white.opacity(0.85))
                     .padding(6)
@@ -368,8 +388,7 @@ public struct MirrorSessionView: View {
                             showAndroidNavBar.toggle()
                         }
                     }) {
-                        Image(compatSystemName: showAndroidNavBar ? "menubar.dock.rectangle" : "menubar.rectangle",
-                              fallback: showAndroidNavBar ? "rectangle.fill" : "rectangle")
+                        Image(systemName: showAndroidNavBar ? "menubar.dock.rectangle" : "menubar.rectangle")
                             .font(.system(size: 16))
                             .foregroundColor(showAndroidNavBar ? .cyan : .white.opacity(0.85))
                     }
